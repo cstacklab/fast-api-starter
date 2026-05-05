@@ -1,3 +1,4 @@
+from typing import Annotated
 from uuid import UUID
 
 from fastapi import Depends
@@ -54,6 +55,6 @@ class ProjectService:
 
 
 def get_project_service(
-    session: AsyncSession = Depends(get_db_session),
+    session: Annotated[AsyncSession, Depends(get_db_session)],
 ) -> ProjectService:
     return ProjectService(ProjectRepository(session))

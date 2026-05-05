@@ -1,3 +1,4 @@
+from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -15,9 +16,9 @@ router = APIRouter()
 
 @router.get("", response_model=PaginatedProjectsResponse)
 async def list_projects(
-    limit: int = Query(default=20, ge=1, le=100),
-    offset: int = Query(default=0, ge=0),
-    service: ProjectService = Depends(get_project_service),
+    service: Annotated[ProjectService, Depends(get_project_service)],
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0)] = 0,
 ) -> PaginatedProjectsResponse:
     return await service.list_projects(limit=limit, offset=offset)
 
@@ -25,7 +26,7 @@ async def list_projects(
 @router.post("", response_model=ProjectResponse, status_code=status.HTTP_201_CREATED)
 async def create_project(
     request: CreateProjectRequest,
-    service: ProjectService = Depends(get_project_service),
+    service: Annotated[ProjectService, Depends(get_project_service)],
 ) -> ProjectResponse:
     return await service.create_project(request)
 
@@ -33,7 +34,7 @@ async def create_project(
 @router.get("/{project_id}", response_model=ProjectResponse)
 async def get_project(
     project_id: UUID,
-    service: ProjectService = Depends(get_project_service),
+    service: Annotated[ProjectService, Depends(get_project_service)],
 ) -> ProjectResponse:
     project = await service.get_project(project_id)
     if project is None:
@@ -46,7 +47,7 @@ async def get_project(
 async def update_project(
     project_id: UUID,
     request: UpdateProjectRequest,
-    service: ProjectService = Depends(get_project_service),
+    service: Annotated[ProjectService, Depends(get_project_service)],
 ) -> ProjectResponse:
     project = await service.update_project(project_id, request)
     if project is None:
@@ -58,7 +59,7 @@ async def update_project(
 @router.delete("/{project_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_project(
     project_id: UUID,
-    service: ProjectService = Depends(get_project_service),
+    service: Annotated[ProjectService, Depends(get_project_service)],
 ) -> None:
     deleted = await service.delete_project(project_id)
     if not deleted:
