@@ -5,10 +5,13 @@
       "name": "FastAPI: Dev Server",
       "type": "debugpy",
       "request": "launch",
-      "module": "fastapi",
+      "module": "uvicorn",
       "args": [
-        "dev",
-        "src/fast_api_starter/main.py"
+        "fast_api_starter.main:app",
+        "--app-dir",
+        "src",
+        "--reload",
+        "--no-server-header"
       ],
       "jinja": true,
       "justMyCode": true

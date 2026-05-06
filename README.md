@@ -17,6 +17,7 @@ It is intentionally **not** Clean Architecture. The structure follows common Fas
 - Structured JSON-friendly logging configuration
 - `X-Request-ID` response header for request correlation
 - Problem Details error responses
+- Uvicorn `Server` response header disabled in first-party run commands
 - CORS configuration from settings
 - pytest tests with HTTPX ASGI transport
 - Ruff formatting and linting
@@ -64,7 +65,7 @@ You do not need to run `uv venv` manually for normal setup. `uv sync` creates an
 cp .env.example .env
 uv sync
 docker compose up -d
-uv run fastapi dev src/fast_api_starter/main.py
+uv run uvicorn fast_api_starter.main:app --app-dir src --reload --no-server-header
 ```
 
 Open:
@@ -90,7 +91,7 @@ Dependabot is configured for Python dependencies and GitHub Actions updates.
 ## Common Commands
 
 ```bash
-uv run fastapi dev src/fast_api_starter/main.py
+uv run uvicorn fast_api_starter.main:app --app-dir src --reload --no-server-header
 uv run pytest
 uv run ruff format .
 uv run ruff check .
