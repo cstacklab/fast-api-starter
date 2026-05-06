@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI: Dev Server",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "fastapi",
+      "args": [
+        "dev",
+        "src/fast_api_starter/main.py"
+      ],
+      "jinja": true,
+      "justMyCode": true
+    }
+  ]
+}

@@ -15,6 +15,8 @@ It is intentionally **not** Clean Architecture. The structure follows common Fas
 - Project CRUD-style sample endpoints
 - Pagination with `limit` and `offset`
 - Structured JSON-friendly logging configuration
+- `X-Request-ID` response header for request correlation
+- Problem Details error responses
 - CORS configuration from settings
 - pytest tests with HTTPX ASGI transport
 - Ruff formatting and linting
@@ -68,8 +70,13 @@ uv run fastapi dev src/fast_api_starter/main.py
 Open:
 
 - API: `http://localhost:8000`
+- Version: `http://localhost:8000/version`
 - Swagger UI: `http://localhost:8000/docs`
 - ReDoc: `http://localhost:8000/redoc`
+
+Every HTTP response includes `X-Request-ID`. If a request sends this header, the same value is returned. Otherwise, the API generates a new request id.
+
+Error responses use `application/problem+json` with `type`, `title`, `status`, `instance`, and `requestId`. Validation errors also include an `errors` collection.
 
 ## CI and Security
 

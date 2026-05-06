@@ -5,8 +5,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from fast_api_starter.api.router import api_router
+from fast_api_starter.api.routes.version import router as version_router
 from fast_api_starter.core.config import get_settings
 from fast_api_starter.core.logging import configure_logging
+from fast_api_starter.core.problem_details import register_problem_details_handlers
+from fast_api_starter.core.request_id import RequestIdMiddleware
 from fast_api_starter.db.init_db import create_database_schema
 
 
@@ -33,8 +36,11 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    app.add_middleware(RequestIdMiddleware)
 
+    app.include_router(version_router)
     app.include_router(api_router, prefix="/api")
+    register_problem_details_handlers(app)
     return app
 
 
